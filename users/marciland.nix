@@ -115,7 +115,7 @@ in
         libpq.dev
         dotnet-sdk_10
         rustup
-        cloc
+        scc
         nodejs
         pnpm
         git-lfs
