@@ -60,6 +60,15 @@ in
       };
 
       dconf.settings = {
+        "org/gnome/desktop/input-sources" = {
+          sources = [
+            (lib.hm.gvariant.mkTuple [
+              "xkb"
+              "de+nodeadkeys"
+            ])
+          ];
+        };
+
         "org/gnome/gnome-session" = {
           logout-prompt = false;
         };
