@@ -13,6 +13,13 @@
     ./programs
   ];
 
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 52024;
+    }
+  ];
+
   boot.loader = {
     timeout = 0;
     systemd-boot = {
