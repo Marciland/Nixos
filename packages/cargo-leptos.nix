@@ -19,4 +19,6 @@ pkgs.cargo-leptos.overrideAttrs (oldAttrs: {
     name = "cargo-leptos-${version}";
     hash = cargoHash;
   };
+
+  buildInputs = (oldAttrs.buildInputs or [ ]) ++ [ pkgs.libgit2 ];
 })
