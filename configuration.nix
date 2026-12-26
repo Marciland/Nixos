@@ -81,6 +81,7 @@
         url = "https://github.com/Marciland/marciland.net";
         extraLabels = [
           "dependabot"
+          "nixos"
         ];
         extraPackages = with pkgs; [
           bash
