@@ -7,6 +7,13 @@ TARGET="1.98.1"
 echo "Setting Rust toolchain to: $TARGET"
 rustup default "$TARGET"
 
+rustc_path="$(rustup which --toolchain "$TARGET" rustc)"
+loader_path="${rustc_path%/bin/rustc}/lib/rustlib/nix-support/ld.so"
+if [[ ! -L "$loader_path" || "$(patchelf --print-interpreter "$rustc_path")" != "$loader_path" ]]; then
+  echo "Rust toolchain $TARGET uses a legacy Nix loader. Reinstall it with the current Nix rustup before continuing." >&2
+  exit 1
+fi
+
 echo "Adding Rust components for: $TARGET"
 rustup component add llvm-tools-preview --toolchain "$TARGET"
 rustup component add rust-analyzer --toolchain "$TARGET"

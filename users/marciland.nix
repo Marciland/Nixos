@@ -28,6 +28,7 @@ in
             lib.makeBinPath [
               pkgs.rustup
               pkgs.coreutils
+              pkgs.patchelf
             ]
           }" ${pkgs.bash}/bin/bash ${scripts}/rust-setup.sh
         '';
