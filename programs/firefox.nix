@@ -49,6 +49,10 @@
           installation_mode = "force_installed";
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
         };
+        "{cf3dba12-a848-4f68-8e2d-f9fadc0721de}" = {
+          installation_mode = "force_installed";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/google-lighthouse/latest.xpi";
+        };
       };
     };
   };
